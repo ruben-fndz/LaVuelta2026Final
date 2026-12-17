@@ -46,7 +46,7 @@ class Buscador {
             }
             
             resultados.forEach(node => {
-                const partes = node.textContent.split(new RegExp(`(${textoAbuscar})`, 'gi'));
+                const partes = node.textContent.split(new RegExp(`(${textoABuscar})`, 'gi'));
                 node.replaceWith(...partes.map((parte, indice) => {
                     if (indice % 2 === 0) return document.createTextNode(parte);
                     const marca = document.createElement('mark');
@@ -54,6 +54,10 @@ class Buscador {
                     return marca;
                 }));
             });
+            const primeraMarca = document.querySelector('mark');
+            if (primeraMarca) {
+                primeraMarca.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
         }
     }
 }
