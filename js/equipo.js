@@ -46,7 +46,7 @@ class Equipo{
 
     rellenarAtributos(){
         this.director = 'Willems Frederik / Keukeleire Jens';
-        this.categoria = 'UCI WorldTeam'
+        this.categoria = 'UCI WorldTeam';
         this.paginaWeb = 'https://www.lavuelta.es/es/equipo/APT/alpecin-premier-tech';
     }
 

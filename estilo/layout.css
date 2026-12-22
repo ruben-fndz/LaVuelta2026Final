@@ -146,6 +146,10 @@ div:has(search) {
 /* Especificidad: 001 */
 search {
     border: 2px solid;
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.35em 0.6em;
 }
 
 @media (max-width: 1024px) {
@@ -245,6 +249,8 @@ form > fieldset {
     display: flex;
     flex-direction: column;
     gap: 1em;
+    min-width: 0;
+    margin: 0;
 }
 
 /* Especificidad: 003 */
@@ -254,6 +260,7 @@ form > fieldset > fieldset {
     border: none;
     padding: 0;
     margin: 0;
+    min-width: 0;
 }
 
 /* Especificidad: 003 */

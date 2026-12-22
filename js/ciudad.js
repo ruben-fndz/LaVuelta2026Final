@@ -15,8 +15,8 @@ class Ciudad{
 
     rellenarAtributos(){
         this.poblacion = 38500;
-        this.latitud = 43.730979  //43.73718;
-        this.longitud = 7.4211189  //7.42145;
+        this.latitud = 43.730979;
+        this.longitud = 7.4211189;
     }
 
     getCiudad(){

@@ -160,4 +160,6 @@ input, select, textarea {
 /* Especificidad: 011 */
 input[type="search"] {
     border: none;
+    font-size: 1.05em;
+    width: 14em;
 }

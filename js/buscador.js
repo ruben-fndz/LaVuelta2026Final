@@ -5,7 +5,7 @@ class Buscador {
         
         lupa.addEventListener('click', this.buscar.bind(this));
 
-        input.addEventListener('keypress', function(evento) {
+        input.addEventListener('keydown', function(evento) {
             if (evento.key === 'Enter') {
                 this.buscar();
             }
@@ -31,7 +31,8 @@ class Buscador {
         const textoABuscar = input.value;
 
         if (textoABuscar !== "") {
-            const regexp = new RegExp(textoABuscar, 'gi');
+            const textoSeguro = textoABuscar.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regexp = new RegExp(textoSeguro, 'gi');
             const treeWalker = document.createTreeWalker(document.querySelector('body'), NodeFilter.SHOW_TEXT);
 
             let nodoActual = treeWalker.nextNode();
@@ -39,14 +40,15 @@ class Buscador {
             while (nodoActual) {
                 regexp.lastIndex = 0; 
 
-                if (regexp.test(nodoActual.textContent)) {
+                const padre = nodoActual.parentElement ? nodoActual.parentElement.tagName : '';
+                if (padre !== 'OPTION' && padre !== 'TEXTAREA' && padre !== 'SCRIPT' && regexp.test(nodoActual.textContent)) {
                     resultados.push(nodoActual);
                 }
                 nodoActual = treeWalker.nextNode();
             }
             
             resultados.forEach(node => {
-                const partes = node.textContent.split(new RegExp(`(${textoABuscar})`, 'gi'));
+                const partes = node.textContent.split(new RegExp(`(${textoSeguro})`, 'gi'));
                 node.replaceWith(...partes.map((parte, indice) => {
                     if (indice % 2 === 0) return document.createTextNode(parte);
                     const marca = document.createElement('mark');

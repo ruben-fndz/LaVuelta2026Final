@@ -93,6 +93,7 @@ class Etapa {
             const enlace = $("<a></a>")
                 .attr("href", url)
                 .attr("target", "_blank")
+                .attr("rel", "noopener noreferrer")
                 .text(url);
             const elementoLista = $("<li></li>").append(enlace);
             listaReferencias.append(elementoLista);
@@ -214,6 +215,7 @@ class Etapa {
 const etapa = new Etapa();
 
 class CargadorKML {
+    xml;
     ruta_kml;
     puntos_kml;
     salida;
@@ -249,7 +251,7 @@ class CargadorKML {
         const textoCoordenadas = $("LineString coordinates", this.xml)
             .text()
             .trim()
-            .replace(/\s*,\s*/g, ","); //Repasar esto
+            .replace(/\s*,\s*/g, ",");
 
         const listaPuntos = textoCoordenadas.split(/\s+/);
 
@@ -277,7 +279,7 @@ class CargadorKML {
         seccion.append(encabezado, contenedorMapa);
         $("main").append(seccion);
 
-        const mapa = L.map(contenedorMapa[0]).setView(this.salida, 8);
+        const mapa = L.map(contenedorMapa[0]);
 
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
             maxZoom: 19,
@@ -288,9 +290,11 @@ class CargadorKML {
             .addTo(mapa)
             .bindPopup("Salida de la etapa");
 
-        L.polyline(this.puntos_kml, {
+        const recorrido = L.polyline(this.puntos_kml, {
             color: "red",
             weight: 4
         }).addTo(mapa);
+
+        mapa.fitBounds(recorrido.getBounds(), { padding: [20, 20] });
     }
 }

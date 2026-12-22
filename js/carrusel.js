@@ -22,6 +22,14 @@ class Carrusel {
                 item.media.m = item.media.m.replace('_m', '_z');
             });
             this.procesarJSONFotografias(data);
+        })
+        .fail(() => {
+            const articuloError = $("<article></article>");
+            articuloError.append(
+                $("<h2></h2>").text("Instantáneas de LaVuelta"),
+                $("<p></p>").text("No se han podido cargar las fotografías.")
+            );
+            $("main").append(articuloError);
         });
     }
 
@@ -35,7 +43,7 @@ class Carrusel {
 
             fotografiasExtraidas.push({
                 url: item.media.m,
-                titulo: item.title
+                titulo: item.title.trim() || "Fotografía de La Vuelta 2026"
             });
         });
 
@@ -43,6 +51,10 @@ class Carrusel {
     }
 
     mostrarFotografias(fotografiasExtraidas) {
+        if (fotografiasExtraidas.length === 0) {
+            return;
+        }
+        this.maximo = fotografiasExtraidas.length - 1;
         let foto = fotografiasExtraidas[this.actual];
 
         let articulo = $("<article></article>");

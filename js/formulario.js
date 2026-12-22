@@ -6,13 +6,13 @@ class Formulario {
 
     constructor() {
         this.puntuacion = 0; 
-        const botonSubmit = document.querySelector('button[type="submit"]');
-        botonSubmit.addEventListener('click', (event) => this.analizar(event));
+        const formulario = document.querySelector('form');
+        formulario.addEventListener('submit', (event) => this.analizar(event));
     }
 
     analizar(event) {
-        event.preventDefault();// CUIDAO CON ESTO REVISAR ANTES DE ENTREGAR
-        const form = event.target.closest('form');
+        event.preventDefault();
+        const form = event.target;
         this.puntuacion = 0;
         
         this.dureza = form.querySelector('input[name="durezaEtapa"]').value;
@@ -62,6 +62,10 @@ class Formulario {
         la dureza que has asignado a la etapa es ${this.dureza} y tu descripción ${this.descripcion}`;
 
         const formulario = document.querySelector('form');
+        const resultadoAnterior = formulario.nextElementSibling;
+        if (resultadoAnterior && resultadoAnterior.tagName === 'P') {
+            resultadoAnterior.remove();
+        }
         formulario.insertAdjacentElement('afterend', parrafoResultado);
     }
 }
